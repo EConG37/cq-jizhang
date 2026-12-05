@@ -24,17 +24,16 @@ python scripts/install.py
 
 ## 2. 开始配置
 
-读取已安装的 `SKILL.md` 与 `references/onboarding.md`。首先复用用户自己的账本；没有账本则引导整份复制[配套账本模板](https://zk5ckzju3h.feishu.cn/base/PhL3bQFKBa6jaks44mpcaMPMnbc?table=tblQkH2HRaCsoqbV&view=vewxPd2biE)到使用者自己的飞书云文档，保留六列、三个视图和仪表盘。仅模板无法复制时按 `references/blank-ledger.md` 创建备用账本。不需要作者账号或私人说明文档。
+读取已安装的 `SKILL.md` 与 `references/onboarding.md`。首先复用用户自己的截图版账本。新用户可整份复制[公开基础模板](https://zk5ckzju3h.feishu.cn/base/PhL3bQFKBa6jaks44mpcaMPMnbc?table=tblQkH2HRaCsoqbV&view=vewxPd2biE)到自己名下，再按 `references/ledger-schema.md` 把旧文本模板升级为截图附件版。
 
 按以下顺序逐步引导，每次只给当前可执行步骤：
 
-1. 复制配套模板到本人云文档，或复用已有本人六列账本。
+1. 核对本人账本的附件列、消费时间及两组结果列。
 2. 创建、授权和发布本人的飞书自建应用，并为账本添加文档应用。
-3. 复用本人无陌生外传动作的快捷指令，或按 `references/shortcut-build.md` 从零创建。
-4. 用户自己填凭据；播放一次，验证手机 OCR 文字确实写入本人账本。
-5. 在安装最后阶段检查飞书 CLI、登录身份与本人账本读写权限；已有可用安装直接复用。
-6. 验证当前 Agent 的 OCR 补全和读回，询问每周预算；用户可稍后设置预算。
-7. 用户已要求开启时配置真实后台任务，分别验收运行和实际投递位置。
+3. 按 `references/credentials.md` 复用、更新或创建截图附件快捷指令。
+4. 用户在手机填写凭据，用不含敏感信息的截图验证附件上传及飞书 AI 结果。使用表内 AI 的用户到此即可使用。
+5. 用户选择 Agent 补录或报告时才验证飞书 CLI 或连接器、身份和权限。截图补录另验下载、视觉识别及四列写回。
+6. 已选择 Agent 补录时配置每天的真实任务。需要日报周报时可设置周预算，分别验收运行和投递。
 
 需要用户在手机、浏览器或管理员页面操作时，说明入口和完成标志。Secret、访问令牌和完整账单不进聊天、仓库或公开报告。不要索要作者的任何个人配置，不自动购买服务或安装另一个 Agent。
 

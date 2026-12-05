@@ -1,4 +1,4 @@
-"""Summarize complete six-field Feishu records in UTC+8; no network or writes."""
+"""Summarize normalized Feishu records in UTC+8; no network or writes."""
 import argparse
 import json
 from collections import defaultdict
@@ -111,7 +111,7 @@ def summarize(payload, as_of, weekly_budget=None, excluded_ids=()):
             pending.append(rid)
             continue
         try:
-            amount = money(fields.get('金额'))
+            amount = money(fields.get('金额'), allow_zero=typ == '支出')
         except (ValueError, InvalidOperation):
             pending.append(rid)
             continue

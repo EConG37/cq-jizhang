@@ -10,19 +10,18 @@ PUBLIC_TEMPLATE_URL = "https://zk5ckzju3h.feishu.cn/base/PhL3bQFKBa6jaks44mpcaMP
 SKILL_FILES = (
     "SKILL.md", "LICENSE", "agents/openai.yaml",
     "assets/agent-prompt.md", "assets/公开教程.md",
-    "assets/setup-state.example.json", "assets/ledger-fields.json",
+    "assets/setup-state.example.json",
     "references/onboarding.md", "references/credentials.md",
     "references/verification.md", "references/income.md",
-    "references/automation.md", "references/ocr-fallback.md",
-    "references/agent-cli.md", "references/blank-ledger.md",
-    "references/shortcut-build.md",
-    "scripts/weekly_summary.py", "scripts/ocr_repair.py", "scripts/lark_adapter.py",
+    "references/automation.md", "references/screenshot-agent.md",
+    "references/agent-cli.md", "references/ledger-schema.md",
+    "scripts/weekly_summary.py", "scripts/screenshot_repair.py", "scripts/lark_adapter.py",
 )
 PUBLIC_FILES = (
     ".gitattributes", ".gitignore", "AGENTS.md", "README.md", "INSTALL.md",
     "LICENSE", "PRIVACY.md", "scripts/audit_release.py",
     "scripts/install.py", "scripts/package_release.py",
-    "tests/test_lark_adapter.py", "tests/test_ocr_repair.py", "tests/test_weekly_summary.py",
+    "tests/test_lark_adapter.py", "tests/test_screenshot_repair.py", "tests/test_weekly_summary.py",
 ) + tuple("cq-jizhang/" + name for name in SKILL_FILES)
 PATTERNS = {
     "personal filesystem path": re.compile(r"[A-Za-z]:[\\/]Users[\\/][A-Za-z0-9_.-]+|/(?:Users|home)/[A-Za-z0-9_.-]+/"),
@@ -64,9 +63,13 @@ def audit_state():
         raise ValueError("Example contains completed setup")
     if any(state[key] for key in ("excluded_test_record_ids", "last_sent_report_keys", "budget_history")):
         raise ValueError("Example contains account history")
-    fallback = state["ocr_fallback"]
-    if fallback["enabled"] or fallback["repair_state"] or fallback["extra_task_id"] is not None:
-        raise ValueError("Example contains active fallback state")
+    screenshot = state["screenshot_agent"]
+    if state["extraction_mode"] != "feishu_ai" or state["report_enabled"]:
+        raise ValueError("Example must start in Feishu AI mode with no Agent tasks")
+    if screenshot["repair_state"] or screenshot["last_scan_completed_at"] is not None:
+        raise ValueError("Example contains screenshot processing history")
+    if state["field_mapping"] != {"attachment": "附件", "date": "消费时间", "feishu_ai": {}, "agent": {}}:
+        raise ValueError("Example contains a configured field mapping")
     runtime = state["agent_runtime"]
     for key in ("host", "cli_version", "credential_profile_ref", "bridge_ref",
                 "scheduler_owner_ref", "expected_account_ref", "account_check_method"):
